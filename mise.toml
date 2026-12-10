@@ -1,13 +1,28 @@
+min_version = "2026.12.6"
+
+[settings]
+lockfile = true
+
 [tools]
-hyperfine = "latest"
+hyperfine = "2.0.0"
 rust = { version = "1.96.0", components = "clippy,rustfmt" }
-fd = "latest"
+fd = "10.5.2"
 # Pinned so the differential walk-parity tests diff rgx against a known `rg` whose ignore/grep engine
 # matches what rgx links (ignore 0.4.x); tests skip gracefully when `rg` isn't on PATH.
 ripgrep = "15.1.0"
+# Only for the npm package (npm/): its postinstall and the release workflow's `npm publish`.
+node = "26.15.0"
 
 [env]
 RUST_BACKTRACE = "1"
+
+[tasks.setup]
+description = "Fetch the crates pinned in Cargo.lock; run after clone"
+run = "cargo fetch --locked"
+
+[tasks.build]
+description = "Build the release binary into target/release"
+run = "cargo build --release"
 
 [tasks.clean]
 description = "Remove build artifacts and all untracked/ignored files"
@@ -36,12 +51,18 @@ run = "cargo run --"
 description = "Run the test suite"
 run = "cargo test"
 
-[tasks.fmt]
+[tasks."test:tcp"]
+description = "Run the test suite over the Windows-style loopback-TCP daemon transport"
+run = "cargo test --features tcp-transport"
+
+[tasks.format]
 description = "Format all code"
+alias = "fmt"
 run = "cargo fmt --all"
 
-[tasks.fmt-check]
+[tasks."format:check"]
 description = "Check formatting without modifying files"
+alias = "fmt-check"
 run = "cargo fmt --all -- --check"
 
 [tasks.lint]
@@ -55,6 +76,11 @@ run = [
   "cargo fmt --all",
 ]
 
-[tasks.ci]
-description = "Format check, lint, and test"
-depends = ["fmt-check", "lint", "test"]
+[tasks.check]
+description = "Static checks: format check and clippy"
+depends = ["format:check", "lint"]
+
+[tasks."pre-submit"]
+description = "The gate: format check, lint, tests on both daemon transports; CI runs exactly this on Linux"
+alias = "ci"
+depends = ["check", "test", "test:tcp"]

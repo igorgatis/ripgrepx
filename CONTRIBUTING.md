@@ -6,16 +6,22 @@ how to build, test, profile, and release.
 
 ## Setup & commands
 
-Tooling is managed by [mise](https://mise.jdx.dev). Run via `mise run <task>`:
+Tooling is managed by [mise](https://mise.jdx.dev): every tool is pinned in `mise.toml` and locked in
+`mise.lock`. After cloning, run `mise install` and `mise run setup`. Run everything via `mise run <task>`;
+`mise tasks` lists them:
 
+- `mise run setup` — fetch the crates pinned in `Cargo.lock`
+- `mise run build` — build the release binary into `target/release`
 - `mise run build:install` — build release and install rgx to `~/.local/bin`
 - `mise run run -- <args>` — run rgx with the given args
 - `mise run clean` — remove build artifacts and all untracked/ignored files
-- `mise run test` — run tests
-- `mise run fmt` / `fmt-check` — format / check formatting
+- `mise run test` — run tests; `test:tcp` runs them over the loopback-TCP daemon transport
+- `mise run format` / `format:check` — format / check formatting
 - `mise run lint` — clippy, warnings as errors
+- `mise run check` — format check + lint
 - `mise run fix` — auto-fix clippy lints and formatting
-- `mise run ci` — fmt-check + lint + test
+- `mise run pre-submit` — **the gate**: check + test + test:tcp. CI runs exactly this on Linux (and lint + test
+  on macOS and Windows); run it before every commit.
 
 After `build:install`, kill stale daemons (`pkill -f 'rgx.*server'`) — an old daemon keeps serving the
 previous wire format and returns wrong or empty results. Alternatively, `rgx --server restart` (from
