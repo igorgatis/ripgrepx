@@ -18,4 +18,7 @@ ripgrep does the matching. Correctness is ripgrep's, speed is ours.
 Development process — build/test/lint commands, conventions, testing, and the release flow — lives in
 [`CONTRIBUTING.md`](CONTRIBUTING.md), imported below.
 
+Branches live in worktrees made with `wt switch --create <branch>` ([worktrunk](https://worktrunk.dev)), at most 5
+per repo (main included). Finish with `wt merge` or `wt remove`; `wt step prune` frees merged ones.
+
 @CONTRIBUTING.md
