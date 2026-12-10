@@ -1,0 +1,28 @@
+[pre-switch]
+cap = """
+{% if not target_worktree_path %}
+n=$(git worktree list --porcelain | grep -c '^worktree ')
+max=${WT_MAX_WORKTREES:-5}
+if [ "$n" -ge "$max" ]; then
+  echo "worktree cap: $n of $max in use (main included); run 'wt step prune' or 'wt remove <branch>' first" >&2
+  exit 1
+fi
+free=$(df -Pk . | awk 'NR==2 {print int($4 / 1048576)}')
+if [ "$free" -lt "${WT_MIN_FREE_GB:-20}" ]; then
+  echo "worktree cap: only ${free} GB of disk free; remove worktrees or caches first" >&2
+  exit 1
+fi
+{% endif %}
+"""
+
+[[pre-start]]
+copy = "wt step copy-ignored --require-include"
+
+[[pre-start]]
+setup = "mise trust --quiet && mise run setup"
+
+[post-merge]
+prune = "wt step prune"
+
+[step.copy-ignored]
+reflink-only = true

@@ -3,5 +3,15 @@
     "SessionStart": [
       { "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/mise-cloud.sh" }] }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "worktrunk": { "source": { "source": "github", "repo": "max-sixty/worktrunk" } }
+  },
+  "enabledPlugins": {
+    "worktrunk@worktrunk": true
+  },
+  "permissions": {
+    "allow": ["Bash(wt list:*)", "Bash(wt switch:*)"],
+    "deny": ["Bash(git worktree add:*)"]
   }
 }

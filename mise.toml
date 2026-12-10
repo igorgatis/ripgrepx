@@ -12,6 +12,7 @@ fd = "10.5.2"
 ripgrep = "15.1.0"
 # Only for the npm package (npm/): its postinstall and the release workflow's `npm publish`.
 node = "26.15.0"
+worktrunk = "0.84.0"
 
 [env]
 RUST_BACKTRACE = "1"
