@@ -31,7 +31,7 @@ jobs:
         with:
           version: 2026.12.6
           sha256: ${{ runner.os == 'Linux' && env.MISE_SHA256_LINUX_X64 || '' }}
-          install_args: ${{ runner.os == 'Linux' && 'rust ripgrep' || 'rust' }}
+          install_args: rust ripgrep
           cache_save: ${{ github.ref == 'refs/heads/main' }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
