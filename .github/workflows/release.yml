@@ -11,6 +11,9 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  MISE_SKILLS_FETCH: "false"
+
 jobs:
   # A tag push does not create a GitHub Release, so make one first; the upload jobs attach to it.
   create-release:

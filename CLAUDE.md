@@ -21,4 +21,8 @@ Development process — build/test/lint commands, conventions, testing, and the 
 Branches live in worktrees made with `wt switch --create <branch>` ([worktrunk](https://worktrunk.dev)), at most 5
 per repo (main included). Finish with `wt merge` or `wt remove`; `wt step prune` frees merged ones.
 
+Agent skills come from mise (`[skills]` in `mise.toml`, locked in `mise.lock`): `mise` for tools, tasks and CI,
+and `worktrunk` and `wt-switch-create` with worktrunk. `mise install` links them into `.claude/skills`; do not
+commit the links.
+
 @CONTRIBUTING.md

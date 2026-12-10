@@ -2,6 +2,12 @@ min_version = "2026.12.6"
 
 [settings]
 lockfile = true
+experimental = true
+
+[settings.skills]
+dir = ".claude/skills"
+auto_sync = true
+prune = true
 
 [tools]
 hyperfine = "2.0.0"
@@ -85,3 +91,8 @@ depends = ["format:check", "lint"]
 description = "The gate: format check, lint, tests on both daemon transports; CI runs exactly this on Linux"
 alias = "ci"
 depends = ["check", "test", "test:tcp"]
+
+[skills.mise]
+source = "github:flipflopworks/agent-skills"
+path = "skills/mise"
+version = "1.0.0"

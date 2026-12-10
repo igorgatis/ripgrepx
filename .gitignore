@@ -6,3 +6,7 @@
 # npm: the native binary is fetched by postinstall, never committed
 npm/bin/rgx
 npm/bin/rgx.exe
+.claude/skills/.mise-skills.json
+.claude/skills/mise
+.claude/skills/worktrunk
+.claude/skills/wt-switch-create
