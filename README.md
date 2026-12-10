@@ -44,6 +44,11 @@ Or download a prebuilt archive (Windows included) from the
 On **Windows**, use npm, pipx, Cargo, or the release `.zip` (`x86_64-pc-windows-msvc` /
 `aarch64-pc-windows-msvc`).
 
+### Getting started (contributors)
+
+Install [mise](https://mise.jdx.dev), then from a clone run `mise install` and `mise run setup`. `mise tasks`
+lists the tasks; `mise run pre-submit` is the gate. Details: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## For AI agents
 
 `rgx` is built first for AI coding agents: fast, token-frugal code search an agent calls over **MCP**
