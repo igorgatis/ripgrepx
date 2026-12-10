@@ -70,7 +70,7 @@ pub fn rg_search(dir: &Path, pattern: &str, extra: &[&str]) -> Vec<String> {
     );
     let mut v: Vec<String> = String::from_utf8_lossy(&out.stdout)
         .lines()
-        .map(|l| l.trim_start_matches("./").replace('\\', "/"))
+        .map(|l| l.replace('\\', "/").trim_start_matches("./").to_string())
         .collect();
     v.sort();
     v
