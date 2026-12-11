@@ -79,8 +79,10 @@ self-skips until its token/flag is set). Before tagging, bump the version in **a
 - **`npm/package.json`** — `version` (CI also sets it from the tag at publish, but keep it in sync).
 
 `pyproject.toml` is `dynamic` — maturin reads the `Cargo.toml` version, so do **not** edit it.
-`install.sh`/README carry no concrete version. Then: commit as `release: X.Y.Z`, push `main`, and
-`git tag vX.Y.Z && git push origin vX.Y.Z`.
+`install.sh`/README carry no concrete version. Then commit as `release: X.Y.Z` on `queue` and run
+`mise run release X.Y.Z --from-queue`: it runs the push and release checks (gitleaks, osv-scanner, opengrep,
+zizmor, a Claude security review), pushes `main`, and creates and pushes the `vX.Y.Z` tag, which the release
+workflow publishes. Never tag by hand: the pre-push hook refuses an unchecked `v*` tag.
 
 ### Registry caveats
 

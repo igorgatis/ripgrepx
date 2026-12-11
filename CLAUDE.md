@@ -19,10 +19,15 @@ Development process — build/test/lint commands, conventions, testing, and the 
 [`CONTRIBUTING.md`](CONTRIBUTING.md), imported below.
 
 Branches live in worktrees made with `wt switch --create <branch>` ([worktrunk](https://worktrunk.dev)), at most 5
-per repo (main included). Finish with `wt merge` or `wt remove`; `wt step prune` frees merged ones.
+per repo (main included). Finish with `wt merge queue` or `wt remove`; `wt step prune` frees merged ones.
+
+Commit to the local `queue` branch, never to `main`. `mise run push` checks `queue` (pre-submit, gitleaks, Claude
+security review) and fast-forwards `origin/main`; `mise run release <X.Y.Z>` runs the release check and pushes the
+`vX.Y.Z` tag that publishes (`release` skill). Never push `main` or a `v*` tag by hand or use `--no-verify`. Once per
+clone: `mise run release-setup`.
 
 Agent skills come from mise (`[skills]` in `mise.toml`, locked in `mise.lock`): `mise` for tools, tasks and CI,
-and `worktrunk` and `wt-switch-create` with worktrunk. `mise install` links them into `.claude/skills`; do not
-commit the links.
+`release` for queue, push and release, and `worktrunk` and `wt-switch-create` with worktrunk. `mise install` links
+them into `.claude/skills`; do not commit the links.
 
 @CONTRIBUTING.md

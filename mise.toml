@@ -9,7 +9,16 @@ dir = ".claude/skills"
 auto_sync = true
 prune = true
 
+[task_config]
+includes = [
+  "git::https://github.com/flipflopworks/agent-skills.git//tasks/release?ref=2be042af938144bc13e53ac91d1074b07b9dbb18",
+]
+
 [tools]
+gitleaks = "8.30.1"
+"github:opengrep/opengrep" = "2.1.0"
+osv-scanner = "2.7.1"
+zizmor = "1.33.1"
 hyperfine = "2.0.0"
 rust = { version = "1.96.0", components = "clippy,rustfmt" }
 fd = "10.5.2"
@@ -91,6 +100,11 @@ depends = ["format:check", "lint"]
 description = "The gate: format check, lint, tests on both daemon transports; CI runs exactly this on Linux"
 alias = "ci"
 depends = ["check", "test", "test:tcp"]
+
+[skills.release]
+source = "github:flipflopworks/agent-skills"
+path = "skills/release"
+ref = "2be042af938144bc13e53ac91d1074b07b9dbb18"
 
 [skills.mise]
 source = "github:flipflopworks/agent-skills"
