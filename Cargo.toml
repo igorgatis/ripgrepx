@@ -41,12 +41,16 @@ serde_json = "1"
 dhat = { version = "0.3", optional = true }
 toml = { version = "1.1.2", default-features = false, features = ["parse", "serde"] }
 serde = { version = "1.0.228", features = ["derive"] }
+getrandom = { version = "0.4", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+getrandom = "0.4"
 
 [features]
 # Heap-profile a run: `cargo run --release --features dhat-heap -- --server` (writes dhat-heap.json).
 dhat-heap = ["dep:dhat"]
 # Force the Windows-style loopback-TCP daemon transport on any platform (so it can be tested on Unix).
-tcp-transport = []
+tcp-transport = ["dep:getrandom"]
 
 [dev-dependencies]
 regex = "1"

@@ -78,8 +78,6 @@ mod imp {
 
 #[cfg(any(windows, feature = "tcp-transport"))]
 mod imp {
-    use std::collections::hash_map::RandomState;
-    use std::hash::{BuildHasher, Hasher};
     use std::io::{self, ErrorKind, Read, Write};
     use std::net::{Ipv4Addr, TcpListener, TcpStream};
     use std::path::{Path, PathBuf};
@@ -102,19 +100,10 @@ mod imp {
 
     /// Loopback TCP lets any local user connect, so a client proves it can read the port file (in
     /// the owner's per-user state dir) by sending the token published there before any request.
-    fn new_token() -> String {
-        let half = || {
-            let mut h = RandomState::new().build_hasher();
-            h.write_u128(
-                std::time::SystemTime::now()
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .unwrap_or_default()
-                    .as_nanos(),
-            );
-            h.write_u32(std::process::id());
-            h.finish()
-        };
-        format!("{:016x}{:016x}", half(), half())
+    fn new_token() -> io::Result<String> {
+        let mut bytes = [0u8; TOKEN_LEN / 2];
+        getrandom::fill(&mut bytes).map_err(io::Error::other)?;
+        Ok(bytes.iter().map(|b| format!("{b:02x}")).collect())
     }
 
     fn read_endpoint(root: &Path) -> Option<(u16, String)> {
@@ -154,7 +143,10 @@ mod imp {
         let port = listener.local_addr()?.port();
         let dir = paths::state_dir(root);
         std::fs::create_dir_all(&dir)?;
-        let token = TOKEN.get_or_init(new_token);
+        if TOKEN.get().is_none() {
+            let _ = TOKEN.set(new_token()?);
+        }
+        let token = TOKEN.get().expect("token set above");
         // Publish the port atomically so a connecting client never reads a half-written file.
         let tmp = dir.join(format!("daemon.port.{}", std::process::id()));
         write_private(&tmp, format!("{port} {token}").as_bytes())?;

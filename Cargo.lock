@@ -982,6 +982,7 @@ dependencies = [
  "criterion",
  "dhat",
  "encoding_rs",
+ "getrandom",
  "grep",
  "ignore",
  "memchr",

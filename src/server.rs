@@ -191,12 +191,12 @@ pub fn run(root: PathBuf) -> Result<()> {
         };
         let shared = shared.clone();
         std::thread::spawn(move || {
-            // Count the whole connection as in flight (covering the blocking read), so the reaper
-            // can't exit out from under a request — including one accepted but not yet parsed.
-            let _active = ActiveRequest::new(&shared);
             if transport::verify(&mut conn).is_err() {
                 return;
             }
+            // Count the whole connection as in flight (covering the blocking read), so the reaper
+            // can't exit out from under a request — including one accepted but not yet parsed.
+            let _active = ActiveRequest::new(&shared);
             let _ = handle(conn, &shared);
         });
     }
