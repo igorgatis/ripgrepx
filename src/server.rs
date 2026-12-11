@@ -185,7 +185,7 @@ pub fn run(root: PathBuf) -> Result<()> {
     spawn_idle_reaper(shared.clone());
 
     loop {
-        let conn = match transport::accept(&listener) {
+        let mut conn = match transport::accept(&listener) {
             Ok(conn) => conn,
             Err(_) => continue,
         };
@@ -194,6 +194,9 @@ pub fn run(root: PathBuf) -> Result<()> {
             // Count the whole connection as in flight (covering the blocking read), so the reaper
             // can't exit out from under a request — including one accepted but not yet parsed.
             let _active = ActiveRequest::new(&shared);
+            if transport::verify(&mut conn).is_err() {
+                return;
+            }
             let _ = handle(conn, &shared);
         });
     }
