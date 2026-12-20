@@ -3,19 +3,18 @@
 lockfile_version = 6
 
 [[skills.mise]]
-source = "github:flipflopworks/agent-skills"
+source = "github:igorgatis/agent-skills"
 path = "skills/mise"
-version = "1.0.0"
-tag = "v1.0.0"
-commit = "0fb86d32153edb988a61b40e65ec1212c846cb96"
-checksum = "blake3:7038f0b560bd4fd2ad3bdcb8ba49ba6f3aaf39132988950d56bedb6032702cf0"
+ref = "9fe6306ea1c58995e9893634949a817ad9cd8cee"
+commit = "9fe6306ea1c58995e9893634949a817ad9cd8cee"
+checksum = "blake3:6ebe0c82217304fa399650ca485bafd903b753323efed667d0086c7446f5e03f"
 
 [[skills.release]]
-source = "github:flipflopworks/agent-skills"
+source = "github:igorgatis/agent-skills"
 path = "skills/release"
-ref = "2be042af938144bc13e53ac91d1074b07b9dbb18"
-commit = "2be042af938144bc13e53ac91d1074b07b9dbb18"
-checksum = "blake3:603b68fa2577bc9432bc44256e92eaca47839c4e95d3f420ae17d5eab0f84a4b"
+ref = "9fe6306ea1c58995e9893634949a817ad9cd8cee"
+commit = "9fe6306ea1c58995e9893634949a817ad9cd8cee"
+checksum = "blake3:8afbfa1907379903600478bff09f43b1f0b5231fb3e3f55927a69cb5c202a25d"
 
 [[tools.fd]]
 version = "10.5.2"

@@ -11,7 +11,8 @@ prune = true
 
 [task_config]
 includes = [
-  "git::https://github.com/flipflopworks/agent-skills.git//tasks/release?ref=2be042af938144bc13e53ac91d1074b07b9dbb18",
+  "git::https://github.com/igorgatis/agent-skills.git//tasks/release?ref=9fe6306ea1c58995e9893634949a817ad9cd8cee",
+  "git::https://github.com/igorgatis/agent-skills.git//tasks/baseline?ref=9fe6306ea1c58995e9893634949a817ad9cd8cee",
 ]
 
 [tools]
@@ -97,16 +98,17 @@ description = "Static checks: format check and clippy"
 depends = ["format:check", "lint"]
 
 [tasks."pre-submit"]
-description = "The gate: format check, lint, tests on both daemon transports; CI runs exactly this on Linux"
+description = "The gate: guard, format check, lint, tests on both daemon transports; CI runs it on Linux too"
 alias = "ci"
-depends = ["check", "test", "test:tcp"]
+env = { GATE = "1" }
+run = [{ task = "guard" }, { task = "check" }, { task = "test" }, { task = "test:tcp" }]
 
 [skills.release]
-source = "github:flipflopworks/agent-skills"
+source = "github:igorgatis/agent-skills"
 path = "skills/release"
-ref = "2be042af938144bc13e53ac91d1074b07b9dbb18"
+ref = "9fe6306ea1c58995e9893634949a817ad9cd8cee"
 
 [skills.mise]
-source = "github:flipflopworks/agent-skills"
+source = "github:igorgatis/agent-skills"
 path = "skills/mise"
-version = "1.0.0"
+ref = "9fe6306ea1c58995e9893634949a817ad9cd8cee"

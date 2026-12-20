@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "workflow-secrets": [".github/workflows/release.yml"],
+    "tag-release": [".github/workflows/release.yml"]
+  }
+}
